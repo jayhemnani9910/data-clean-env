@@ -19,7 +19,7 @@ class DataCleanEnv(EnvClient[DataCleanAction, DataCleanObservation, State]):
     Example::
 
         async def example():
-            env = DataCleanEnv(base_url="http://localhost:7860")
+            env = DataCleanEnv(base_url="http://localhost:8000")
             await env.connect()
             result = await env.reset(task_name="fix_types")
             print(result.observation.task_description)
