@@ -9,7 +9,7 @@ Endpoints:
     - WS /ws: WebSocket endpoint for persistent sessions
 
 Usage:
-    uvicorn server.app:app --host 0.0.0.0 --port 7860
+    uvicorn server.app:app --host 0.0.0.0 --port 8000
 """
 
 import os
@@ -44,7 +44,7 @@ app = create_app(
 )
 
 
-def main(host: str = "0.0.0.0", port: int = 7860):
+def main(host: str = "0.0.0.0", port: int = 8000):
     """Run the Data Cleaning environment server."""
     import uvicorn
     uvicorn.run(app, host=host, port=port)
