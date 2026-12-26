@@ -69,7 +69,7 @@ On `reset`, the environment deep-copies the task's dirty table. On `step`, it ap
 
 The grader is a list of checks, such as "every `age` is an int" or "Bob Jones is 35". The score is the fraction that pass, clamped to 0.01..0.99 because the hackathon evaluator wanted scores strictly between 0 and 1. The reward for a step is the new score minus the old one, so an action that breaks the data gets a negative reward.
 
-An episode ends when the score reaches 1.0 or the task's step limit runs out. With the clamp, the score tops out at 0.99, so in practice episodes run to the step limit.
+An episode ends when all grader checks pass or the task reaches its step limit. A fully clean table scores 0.99.
 
 ## Tasks
 

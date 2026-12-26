@@ -313,11 +313,8 @@ class DataCleanEnvironment(Environment):
         total_checks = self._task_config["total_checks"]
         issues_fixed = int(round(self._current_score * total_checks))
 
-        # Check termination
-        done = (
-            self._current_score >= 1.0
-            or self._state.step_count >= self._max_steps
-        )
+        # The evaluator caps the score at 0.99 even when every check passes.
+        done = issues_fixed == total_checks or self._state.step_count >= self._max_steps
 
         return DataCleanObservation(
             task_name=self._task_name,
